@@ -1,3 +1,15 @@
+# Stores the Terraform state in an S3 bucket
+# Makes it so that Terraform state is stored remotely and shared across PCs or team members
+terraform {
+  backend "s3" {
+    bucket = "terraform-state-bucket-tyler"
+    key    = "terraform.tfstate"
+    region = "us-east-1"
+    # prevents multiple Terraform processes from modifying the state at the same time
+    use_lockfile = true
+  }
+}
+
 provider "aws" {
     region = "us-east-1"
 }
