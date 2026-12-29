@@ -34,11 +34,27 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
+resource "aws_iam_role_policy" "bedrock_invoke" {
+  role = aws_iam_role.lambda_exec.id
+  name = "lambda_bedrock_invoke"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = ["bedrock:InvokeModel"]
+        Effect = "Allow"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
 # 3. Lambda function resource
 resource "aws_lambda_function" "simple_lambda" {
   function_name = "simple_lambda"
   role          = aws_iam_role.lambda_exec.arn
   handler       = "handler.lambda_handler"
+  timeout       = 30
   runtime       = "python3.12"
   filename      = "${path.module}/../lambda.zip"
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
@@ -72,6 +88,12 @@ resource "aws_apigatewayv2_integration" "lambda_integration" {
 resource "aws_apigatewayv2_route" "default_route" {
   api_id    = aws_apigatewayv2_api.http_api.id
   route_key = "GET /"
+  target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
+}
+
+resource "aws_apigatewayv2_route" "chat" {
+  api_id    = aws_apigatewayv2_api.http_api.id
+  route_key = "POST /chat"
   target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
 
