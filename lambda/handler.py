@@ -1,6 +1,8 @@
 import json
 import boto3
 
+# initialize Bedrock client and model ID at the top of the file
+# prevents subsequent lambda invocations from reinitializing the client and model ID
 bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
 MODEL_ID = "amazon.nova-lite-v1:0"
 
@@ -31,6 +33,7 @@ def lambda_handler(event, context):
                 }
             ]
         )
+
         return {
             'statusCode': 200,
             'headers': {
