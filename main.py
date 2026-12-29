@@ -12,12 +12,14 @@ print(f"API_URL: {API_URL}")
 print(f"EC2_URL: {EC2_URL}")
 
 if __name__ == "__main__":
+    # Test the default GET endpoint of the Lambda API
     response = requests.get(API_URL)
     print(f"RESPONSE FROM THE API FOR A DEFAULT PATH GET: {response.text}")
 
-    # chat_msg = input("TESTING THE POST, enter your chat message\n: ")
-    # response = requests.post(f"{API_URL}chat", data=json.dumps({"message": chat_msg}), headers={"Content-Type": "application/json"})
-    # reply = print(json.dumps(response.text, indent=4))
+    # Tests bedrock invocation from our Lambda API
+    chat_msg = input("TESTING THE POST, enter your chat message\n: ")
+    response = requests.post(f"{API_URL}chat", data=json.dumps({"message": chat_msg}), headers={"Content-Type": "application/json"})
+    reply = print(json.dumps(response.text, indent=4))
 
     # Test the health endpoint of the EC2 instance
     ec2_response = requests.get(EC2_URL)
