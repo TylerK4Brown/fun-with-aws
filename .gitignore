@@ -6,4 +6,6 @@
 *.tfvars.json
 iac/lambda.zip
 
+*.env
+
 
