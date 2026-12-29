@@ -33,11 +33,12 @@ def lambda_handler(event, context):
                 }
             ]
         )
+        reply = resp["output"]["message"]["content"][0]["text"]
 
         return {
             'statusCode': 200,
             'headers': {
                 'Content-Type': 'application/json'
             },
-            'body': json.dumps(resp)
+            'body': json.dumps(reply)
         }
