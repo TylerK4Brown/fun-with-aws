@@ -1,11 +1,27 @@
 # Will evenutally build out
 import requests, json
-API_URL = "https://0afwcfot32.execute-api.us-east-1.amazonaws.com/"
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_URL = os.getenv("API_URL")
+EC2_URL = os.getenv("EC2_URL")
+
+print(f"API_URL: {API_URL}")
+print(f"EC2_URL: {EC2_URL}")
 
 if __name__ == "__main__":
     response = requests.get(API_URL)
     print(f"RESPONSE FROM THE API FOR A DEFAULT PATH GET: {response.text}")
 
-    chat_msg = input("TESTING THE POST, enter your chat message\n: ")
-    response = requests.post(f"{API_URL}chat", data=json.dumps({"message": chat_msg}), headers={"Content-Type": "application/json"})
-    reply = print(json.dumps(response.text, indent=4))
+    # chat_msg = input("TESTING THE POST, enter your chat message\n: ")
+    # response = requests.post(f"{API_URL}chat", data=json.dumps({"message": chat_msg}), headers={"Content-Type": "application/json"})
+    # reply = print(json.dumps(response.text, indent=4))
+
+    # Test the health endpoint of the EC2 instance
+    ec2_response = requests.get(EC2_URL)
+    json_response = json.loads(ec2_response.text)
+    print(type(json_response))
+    print()
+    print(f"RESPONSE FROM THE EC2 INSTANCE FOR /health: {json_response['message']}")
