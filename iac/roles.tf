@@ -37,3 +37,36 @@ resource "aws_iam_role_policy" "bedrock_invoke" {
     ]
   })
 }
+
+# IAM role for EC2
+# Instance profiles are automatically created when you attach an IAM role to an EC2 instance
+# They still need to be defined in Terraform as aws_iam_instance_profile resources
+resource "aws_iam_role" "ec2_exec" {
+  name = "ec2_role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ec2.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+# Instance profile for the EC2 role
+# Soon we will attach a Bedrock permission to the EC2 role
+# and soon we will attach this instance profile to the actual EC2 instance, which will allow it to assume the EC2 role and use the attached permissions.
+resource "aws_iam_instance_profile" "ec2_profile" {
+  name = "ec2_instance_profile"
+  role = aws_iam_role.ec2_exec.name
+}
+
+# Bonus for SAA-CO3 - this lets you open a terminal session on the EC2 instance straight from the AWS console without SSH keys or opening port 22
+resource "aws_iam_role_policy_attachment" "ec2_ssm" {
+  role       = aws_iam_role.ec2_exec.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
