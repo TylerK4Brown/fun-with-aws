@@ -4,4 +4,5 @@ export interface ApiEndpoint {
   method: HttpMethod
   path: string
   description: string
+  endpointLink?: string
 }
