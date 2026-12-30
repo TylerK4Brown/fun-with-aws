@@ -1,21 +1,22 @@
 import type { ApiEndpoint } from '../types/api'
-import { sendRequest } from '../services/api'
 import PostForm from './PostForm'
+import SendButton from './SendButton'
 
 interface ApiDropdownProps {
   title: string
   description: string
   endpoints: ApiEndpoint[]
+  pendingEndpoint: ApiEndpoint | null
+  onSend: (endpoint: ApiEndpoint, message?: string) => void
 }
 
-function handleSend(endpoint: ApiEndpoint) {
-  console.log(`Sending request to ${endpoint.method} ${endpoint.path}`)
-  if (endpoint.endpointLink) {
-      sendRequest(endpoint.endpointLink, endpoint.method)
-    }
-  }
-
-function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
+function ApiDropdown({
+  title,
+  description,
+  endpoints,
+  pendingEndpoint,
+  onSend,
+}: ApiDropdownProps) {
   return (
     <details className="collapse collapse-arrow bg-base-100 shadow-lg">
       <summary className="collapse-title">
@@ -37,20 +38,22 @@ function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
                 <p className="font-mono text-sm break-words">{endpoint.path}</p>
                 <p className="text-xs">{endpoint.description}</p>
               </div>
-              {/* Disabled until the API calls in services/api.ts are wired up. */}
               {endpoint.method !== 'POST' && (
-                <button
+                <SendButton
                   type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => handleSend(endpoint)}
-                  aria-label={`Send ${endpoint.method} ${endpoint.path}`}
-                  disabled={false}
-                >
-                  Send
-                </button>
+                  endpoint={endpoint}
+                  pendingEndpoint={pendingEndpoint}
+                  onClick={() => onSend(endpoint)}
+                />
               )}
             </div>
-            {endpoint.method === 'POST' && <PostForm endpoint={endpoint} />}
+            {endpoint.method === 'POST' && (
+              <PostForm
+                endpoint={endpoint}
+                pendingEndpoint={pendingEndpoint}
+                onSend={onSend}
+              />
+            )}
           </li>
         ))}
       </ul>

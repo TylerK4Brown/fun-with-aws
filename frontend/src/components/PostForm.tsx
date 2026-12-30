@@ -1,19 +1,20 @@
 import { useState, type SubmitEvent } from 'react'
 import type { ApiEndpoint } from '../types/api'
-import { sendRequest } from '../services/api'
+import SendButton from './SendButton'
 
 interface PostFormProps {
   endpoint: ApiEndpoint
+  pendingEndpoint: ApiEndpoint | null
+  onSend: (endpoint: ApiEndpoint, message: string) => void
 }
 
-function PostForm({ endpoint }: PostFormProps) {
+function PostForm({ endpoint, pendingEndpoint, onSend }: PostFormProps) {
   const [message, setMessage] = useState('')
 
   function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     console.log(`Sending POST request to ${endpoint.method} ${endpoint.path} with message:`, message)
     event.preventDefault() // stops the browser from reloading the page
-    // wrap message in braces to send it as an object (body becomes {message: '...'})
-    sendRequest(endpoint.endpointLink!, endpoint.method, { message })
+    onSend(endpoint, message)
   }
 
   return (
@@ -27,13 +28,11 @@ function PostForm({ endpoint }: PostFormProps) {
         onChange={(event) => setMessage(event.target.value)}
         required
       />
-      <button
+      <SendButton
         type="submit"
-        className="btn btn-primary btn-sm"
-        aria-label={`Send ${endpoint.method} ${endpoint.path}`}
-      >
-        Send
-      </button>
+        endpoint={endpoint}
+        pendingEndpoint={pendingEndpoint}
+      />
     </form>
   )
 }
