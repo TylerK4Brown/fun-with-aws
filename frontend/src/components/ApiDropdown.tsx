@@ -1,66 +1,51 @@
-import { useState } from 'react'
-import type { ApiEndpoint } from '../services/api'
+import type { ApiEndpoint } from '../types/api'
+import PostForm from './PostForm'
 
 interface ApiDropdownProps {
-  /** Unique per dropdown: links the button to its menu. */
-  id: string
   title: string
   description: string
   endpoints: ApiEndpoint[]
 }
 
-function ApiDropdown({ id, title, description, endpoints }: ApiDropdownProps) {
-  const [selected, setSelected] = useState<ApiEndpoint | null>(null)
-  const menuId = `${id}-menu`
-  const anchorName = `--${id}-anchor`
-
+function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
   return (
-    <section className="card bg-base-100 shadow-lg">
-      <div className="card-body">
-        <h2 className="card-title">{title}</h2>
-        <p>{description}</p>
+    <details className="collapse collapse-arrow bg-base-100 shadow-lg">
+      <summary className="collapse-title">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="text-sm">{description}</p>
+      </summary>
 
-        {/* Inline styles are needed here: each menu is positioned by its own unique anchor name. */}
-        <button
-          type="button"
-          className="btn btn-primary mt-4 w-full justify-between"
-          popoverTarget={menuId}
-          style={{ anchorName }}
-        >
-          {selected
-            ? `${selected.method} ${selected.path}`
-            : 'Choose an endpoint'}
-          <span aria-hidden="true">▾</span>
-        </button>
-
-        <ul
-          id={menuId}
-          popover="auto"
-          className="dropdown menu mt-1 w-72 rounded-box border border-base-300 bg-base-100 shadow-lg"
-          style={{ positionAnchor: anchorName }}
-        >
-          {endpoints.map((endpoint) => (
-            <li key={`${endpoint.method} ${endpoint.path}`}>
-              <button
-                type="button"
-                className={endpoint === selected ? 'menu-active' : undefined}
-                popoverTarget={menuId}
-                popoverTargetAction="hide"
-                onClick={() => setSelected(endpoint)}
-              >
-                <span className="badge badge-secondary badge-sm">
-                  {endpoint.method}
-                </span>
-                <span>
-                  <span className="block font-mono">{endpoint.path}</span>
-                  <span className="block text-xs">{endpoint.description}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      <ul className="collapse-content">
+        {endpoints.map((endpoint) => (
+          <li
+            key={`${endpoint.method} ${endpoint.path}`}
+            className="border-t border-base-300 py-3"
+          >
+            <div className="flex items-center gap-3">
+              <span className="badge badge-secondary badge-sm w-14">
+                {endpoint.method}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-sm break-words">{endpoint.path}</p>
+                <p className="text-xs">{endpoint.description}</p>
+              </div>
+              {/* Disabled until the API calls in services/api.ts are wired up. */}
+              {endpoint.method !== 'POST' && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  aria-label={`Send ${endpoint.method} ${endpoint.path}`}
+                  disabled
+                >
+                  Send
+                </button>
+              )}
+            </div>
+            {endpoint.method === 'POST' && <PostForm endpoint={endpoint} />}
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
 
