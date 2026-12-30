@@ -17,10 +17,10 @@ def lambda_handler(event, context):
                 'Content-Type': 'application/json',
                 'Access-Control-Allow-Origin': '*'
             },
-            'body': {
+            'body': json.dumps({
                 "message": "Hello from Lambda!",
                 "status": "success"
-            }
+            })
         }
     if method == "POST":
         # use bedrock coverse API to invoke model
@@ -45,8 +45,8 @@ def lambda_handler(event, context):
                 'Content-Type': 'application/json',
                 'Access-Control-Allow-Origin': '*'
             },
-            'body': {
+            'body': json.dumps({
                 'status': "success",
                 'reply': reply
-            }
+            })
         }

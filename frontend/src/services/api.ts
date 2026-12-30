@@ -10,7 +10,7 @@ export async function sendRequest(endpoint: string, method: 'GET' | 'POST' | 'PU
     },
     body: body ? JSON.stringify(body) : undefined,
   })
-  const data = await response.text()
+  const data = await response.json()
   console.log('Response Data:', data)
   return data
 }
