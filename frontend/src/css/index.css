@@ -1,0 +1,86 @@
+/*
+ * AFFECTS: the whole app.
+ * Loads Tailwind and daisyUI, and defines the two color themes.
+ * Change a color here and every daisyUI component picks it up.
+ */
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "sanctuary-light";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #f8fafc;
+  --color-base-200: #e8eef5;
+  --color-base-300: #cfdae6;
+  --color-base-content: #1e293b;
+  --color-primary: #a9c9e8;
+  --color-primary-content: #14263a;
+  --color-secondary: #c3ccd8;
+  --color-secondary-content: #1e293b;
+  --color-accent: #bcd9ea;
+  --color-accent-content: #14263a;
+  --color-neutral: #334155;
+  --color-neutral-content: #f1f5f9;
+
+  --color-info: #8fc1e3;
+  --color-info-content: #14263a;
+  --color-success: #a3d9b8;
+  --color-success-content: #12301f;
+  --color-warning: #f0d9a0;
+  --color-warning-content: #3a2c0a;
+  --color-error: #eda9a9;
+  --color-error-content: #3d1212;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "sanctuary-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #1a212c;
+  --color-base-200: #131922;
+  --color-base-300: #2c3746;
+  --color-base-content: #dbe5f0;
+  --color-primary: #a9c9e8;
+  --color-primary-content: #14263a;
+  --color-secondary: #8696aa;
+  --color-secondary-content: #0f151d;
+  --color-accent: #bcd9ea;
+  --color-accent-content: #14263a;
+  --color-neutral: #0b0f15;
+  --color-neutral-content: #dbe5f0;
+
+  --color-info: #8fc1e3;
+  --color-info-content: #14263a;
+  --color-success: #a3d9b8;
+  --color-success-content: #12301f;
+  --color-warning: #f0d9a0;
+  --color-warning-content: #3a2c0a;
+  --color-error: #eda9a9;
+  --color-error-content: #3d1212;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}

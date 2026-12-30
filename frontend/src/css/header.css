@@ -1,0 +1,13 @@
+/*
+ * AFFECTS: the "API Sanctuary" title in the page header (.sanctuary-title in Header.tsx).
+ * Fills the title text with a gradient that matches the active theme.
+ */
+.sanctuary-title {
+  background: linear-gradient(90deg, #1e293b, #47698c);
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="sanctuary-dark"] .sanctuary-title {
+  background-image: linear-gradient(90deg, #a9c9e8, #e2e8f0);
+}

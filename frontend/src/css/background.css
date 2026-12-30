@@ -1,0 +1,12 @@
+/*
+ * AFFECTS: the full-page gradient behind the landing page (.sanctuary-background in App.tsx).
+ * Light theme: pastel blue to soft gray. Dark theme: black to slate.
+ */
+.sanctuary-background {
+  min-height: 100svh;
+  background: linear-gradient(160deg, #cfe3f5 0%, #e6edf4 50%, #cbd3dd 100%);
+}
+
+[data-theme="sanctuary-dark"] .sanctuary-background {
+  background: linear-gradient(160deg, #06080b 0%, #131a24 50%, #33445a 100%);
+}
