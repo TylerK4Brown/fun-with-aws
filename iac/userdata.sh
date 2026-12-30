@@ -13,6 +13,9 @@ PY
 # Create a systemd service for FastAPI to run it as a background service
 # Linux's built-in service manager will now manage the FastAPI service
 # previous approach did not ensure the service would restart automatically
+
+# network.target = wait until the VM's network card is up before starting FastAPI
+# multi-user.target = auto-start service on every normal server boot
 cat <<'SERVICE' >> /etc/systemd/system/fastapi.service
 [Unit]
 Description=FastAPI Service
