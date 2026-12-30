@@ -12,8 +12,7 @@ function Header() {
           API Sanctuary
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg">
-          This is how I&apos;m learning AWS for the SAA-C03 exam: building real
-          APIs on Lambda and EC2, and giving them all one home.
+          Check out some of these fun little APIs I've created on Lambda and EC2!
         </p>
       </div>
     </header>
