@@ -35,5 +35,5 @@ if __name__ == "__main__":
         data=json.dumps({"message": ec2_chat_msg}), 
         headers={"Content-Type": "application/json"}
     )
-    ec2_reply = json.loads(ec2_response.text)["reply"]
+    ec2_reply = ec2_response.text
     print(f"RESPONSE FROM THE EC2 INSTANCE FOR /agent: {ec2_reply}")

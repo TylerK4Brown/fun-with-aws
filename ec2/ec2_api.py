@@ -24,7 +24,7 @@ def agent_response(message: AgentRequest):
     bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
     model_id = "amazon.nova-lite-v1:0"
 
-    response = bedrock.invoke_model(
+    response = bedrock.converse(
         modelId=model_id,
         messages=[
             {
