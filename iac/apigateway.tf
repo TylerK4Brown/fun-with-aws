@@ -4,8 +4,11 @@
 resource "aws_apigatewayv2_api" "http_api" {
   name          = "simple_http_api"
   protocol_type = "HTTP"
+  # CORS config for the API
+  # Ensures the preflight OPTIONS request is handled correctly for CORS
   cors_configuration {
     allow_origins = ["*"]
+    allow_headers = ["*"]
     allow_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
   }
 }
