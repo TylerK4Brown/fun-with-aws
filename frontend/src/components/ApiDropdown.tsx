@@ -7,6 +7,10 @@ interface ApiDropdownProps {
   endpoints: ApiEndpoint[]
 }
 
+function handleSend(endpoint: ApiEndpoint) {
+  console.log(`Sending request to ${endpoint.method} ${endpoint.path}`)
+}
+
 function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
   return (
     <details className="collapse collapse-arrow bg-base-100 shadow-lg">
@@ -34,8 +38,9 @@ function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
+                  onClick={() => handleSend(endpoint)}
                   aria-label={`Send ${endpoint.method} ${endpoint.path}`}
-                  disabled
+                  disabled={false}
                 >
                   Send
                 </button>
