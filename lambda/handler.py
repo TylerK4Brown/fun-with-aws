@@ -31,7 +31,7 @@ def lambda_handler(event, context):
                     "role": "user",
                     "content": [
                         {
-                            "text": event.get("body", "")
+                            "text": event["body"]["message"]
                         }
                     ]
                 }
