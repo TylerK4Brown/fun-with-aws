@@ -1,4 +1,5 @@
 import type { ApiEndpoint } from '../types/api'
+import { sendRequest } from '../services/api'
 import PostForm from './PostForm'
 
 interface ApiDropdownProps {
@@ -9,7 +10,10 @@ interface ApiDropdownProps {
 
 function handleSend(endpoint: ApiEndpoint) {
   console.log(`Sending request to ${endpoint.method} ${endpoint.path}`)
-}
+  if (endpoint.endpointLink) {
+      sendRequest(endpoint.endpointLink, endpoint.method)
+    }
+  }
 
 function ApiDropdown({ title, description, endpoints }: ApiDropdownProps) {
   return (

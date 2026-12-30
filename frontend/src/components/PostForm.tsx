@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import type { ApiEndpoint } from '../types/api'
+import { sendRequest } from '../services/api'
 
 interface PostFormProps {
   endpoint: ApiEndpoint
@@ -8,11 +9,11 @@ interface PostFormProps {
 function PostForm({ endpoint }: PostFormProps) {
   const [message, setMessage] = useState('')
 
-  // SAMPLE: replace the console.log with a call to a fetch function in services/api.ts.
   function onSubmit(event: SubmitEvent<HTMLFormElement>) {
+    console.log(`Sending POST request to ${endpoint.method} ${endpoint.path} with message:`, message)
     event.preventDefault() // stops the browser from reloading the page
-    const body = { message }
-    console.log(`${endpoint.method} ${endpoint.path}`, body)
+    // wrap message in braces to send it as an object (body becomes {message: '...'})
+    sendRequest(endpoint.endpointLink!, endpoint.method, { message })
   }
 
   return (
