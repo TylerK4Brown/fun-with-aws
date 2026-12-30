@@ -7,6 +7,7 @@ resource "aws_instance" "fastapi" {
   vpc_security_group_ids = [aws_security_group.fastapi_sg.id]
 
 # Primary EBS (Elastic Block Store) volume for the EC2 instance
+# user_data_replace_on_change ensures that the EC2 instance will be replaced if the user_data ever changes (this defaults to false - user_data is run once on instance creation)
   root_block_device {
     volume_size = 8
     volume_type = "gp3"
@@ -15,6 +16,7 @@ resource "aws_instance" "fastapi" {
   user_data = templatefile("${path.module}/userdata.sh", {
     app_code = file("${path.module}/../ec2/ec2_api.py")
   })
+  user_data_replace_on_change = true
 }
 
 # Security group for the EC2 instance
