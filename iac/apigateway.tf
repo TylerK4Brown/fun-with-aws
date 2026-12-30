@@ -4,6 +4,10 @@
 resource "aws_apigatewayv2_api" "http_api" {
   name          = "simple_http_api"
   protocol_type = "HTTP"
+  cors_configuration {
+    allow_origins = ["*"]
+    allow_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+  }
 }
 
 # Part 2 - creates the stage for the API, $default is AWS's built-in name for a root stage - gives you a link with no /dev or /prod prefix
@@ -26,20 +30,12 @@ resource "aws_apigatewayv2_integration" "lambda_integration" {
 resource "aws_apigatewayv2_route" "default_route" {
   api_id    = aws_apigatewayv2_api.http_api.id
   route_key = "GET /"
-  cors_configuration {
-    allow_origins = ["*"]
-    allow_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
-  }
   target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
 
 resource "aws_apigatewayv2_route" "chat" {
   api_id    = aws_apigatewayv2_api.http_api.id
   route_key = "POST /chat"
-  cors_configuration {
-    allow_origins = ["*"]
-    allow_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
-  }
   target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
 
