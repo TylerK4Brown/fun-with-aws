@@ -57,6 +57,22 @@ resource "aws_iam_role" "ec2_exec" {
   })
 }
 
+# Create a similar policy for the EC2 role to allow invoking Bedrock models
+resource "aws_iam_role_policy" "ec2_bedrock" {
+  role = aws_iam_role.ec2_exec.id
+  name = "ec2_bedrock_invoke"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = ["bedrock:InvokeModel"]
+        Effect = "Allow"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
 # Instance profile for the EC2 role
 # Soon we will attach a Bedrock permission to the EC2 role
 # and soon we will attach this instance profile to the actual EC2 instance, which will allow it to assume the EC2 role and use the attached permissions.
