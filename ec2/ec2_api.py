@@ -37,9 +37,9 @@ def agent_response(message: AgentRequest):
             }
         ]
     )
-    reply = response["output"]["messages"]["content"][0]["text"]
+    # reply = response["output"]["messages"]["content"][0]["text"]
     return {
-        "reply": reply
+        "reply": response
     }
 
 
