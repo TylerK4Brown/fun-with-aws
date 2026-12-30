@@ -19,15 +19,17 @@ function PostForm({ endpoint, pendingEndpoint, onSend }: PostFormProps) {
 
   return (
     <form className="mt-3 flex gap-2" onSubmit={onSubmit}>
-      <input
-        type="text"
-        className="input input-sm flex-1"
-        placeholder="Type a message..."
-        aria-label={`Message for ${endpoint.method} ${endpoint.path}`}
-        value={message}
-        onChange={(event) => setMessage(event.target.value)}
-        required
-      />
+      {/* The label draws the box, so its padding keeps the resize handle off the border. */}
+      <label className="textarea textarea-sm min-h-2 flex-1 pr-2">
+        <textarea
+          className="block min-h-4 w-full resize-y"
+          placeholder="Type a message..."
+          aria-label={`Message for ${endpoint.method} ${endpoint.path}`}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          required
+        />
+      </label>
       <SendButton
         type="submit"
         endpoint={endpoint}
