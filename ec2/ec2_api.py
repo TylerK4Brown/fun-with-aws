@@ -20,7 +20,7 @@ def read_root():
     return {"message": "THIS IS AN EC2 API YIPPEE!!"}
 
 @app.post("/agent")
-async def agent_response(message: AgentRequest):
+def agent_response(message: AgentRequest):
     bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
     model_id = "amazon.nova-lite-v1:0"
 
