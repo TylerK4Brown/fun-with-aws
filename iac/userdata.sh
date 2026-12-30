@@ -4,7 +4,7 @@
 # dnf is Linux's package manager on Amazon Linux 2023
 # flag -y answers yes to all prompts
 dnf install -y python3 python3-pip
-pip3 install fastapi uvicorn
+pip3 install fastapi uvicorn boto3
 # app_code comes from the Terraform templatefile variable passed to this script, which points at ec2/ec2_api.py
 cat <<'PY' > /home/ec2-user/app.py
 ${app_code}
