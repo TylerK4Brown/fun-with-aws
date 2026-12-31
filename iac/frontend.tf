@@ -111,30 +111,6 @@ resource "aws_cloudfront_distribution" "sanctuary" {
     }
 }
 
-# 4. S3 Bucket Policy which grants only this specific cloudfront distribution access to the S3 bucket via s3:GetObject
-resource "aws_s3_bucket_policy" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Principal = {
-          Service = "cloudfront.amazonaws.com"
-        }
-        Action = "s3:GetObject"
-        Resource = "${aws_s3_bucket.frontend.arn}/*"
-        # Source ARN from the API request must match the CloudFront distribution
-        Condition = {
-          StringEquals = {
-            "AWS:SourceArn" = aws_cloudfront_distribution.sanctuary.arn
-          }
-        }
-      }
-    ]
-  })
-}
 
 
 
