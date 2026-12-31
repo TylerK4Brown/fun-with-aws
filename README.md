@@ -1,7 +1,7 @@
 # Fun with AWS
 A cute pet project that's helping me learn some AWS cloud fundamentals and how to properly use Terraform on my own!
 
-All of this is in preparation for the ```AWS Certified Solutions Architect - Associate``` certification, which will then help me further prepare for the ```AWS Certified Developer - Associate``` exam further down the line. The main goal of this project is to take the process slow, soak in as much as I can about AWS and it's many services, and have fun appreciating the small gains every day that I invest time on this project.
+All of this is in preparation for the ```AWS Certified Solutions Architect - Associate``` certification, which will then help me prepare for the ```AWS Certified Developer - Associate``` exam further down the line. The main goal of this project is to take the process slow, soak in as much as I can about AWS and it's many services, and have fun appreciating the small gains every day that I invest time on this project.
 
 ### Current progress:
 - Terraform state file is stored using an S3 remote backend ([iac/main.tf](https://github.com/TylerK4Brown/fun-with-aws/blob/main/iac/main.tf), ```terraform init -migrate-state```) so that the state of deployments via Terraform syncs between PCs/teammates
