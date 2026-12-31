@@ -20,7 +20,7 @@ resource "aws_s3_bucket_public_access_block" "frontend" {
   restrict_public_buckets = true
 }
 
-# 2. CloudFront Origin Access Control (let only S3 read from the bucket)
+# 2. CloudFront Origin Access Control (let only CloudFront read from the bucket)
 resource "aws_cloudfront_origin_access_control" "frontend" {
   name = "api-sanctuary-frontend-oac"
   description = "Allow CloudFront to access the private S3 bucket"
