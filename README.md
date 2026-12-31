@@ -12,6 +12,6 @@ All of this is in preparation for the ```AWS Certified Solutions Architect - Ass
 
 - Very simple frontend that calls upon the endpoints on EC2 and Lambda. Will eventually be expanded upon as more API methods are added (app is titled "API Sanctuary").
 
-- Frontend is hosted on a private S3 bucket sitting behind a CloudFront distribution, ensuring that only CloudFront can access the bucket directly [iac/frontend.tf](https://github.com/TylerK4Brown/fun-with-aws/blob/main/iac/frontend.tf). CloudFront also deals with caching the static assets and routing EC2 API requests appropriately 
+- Frontend is hosted on a private S3 bucket sitting behind a CloudFront distribution, ensuring that only CloudFront can access the bucket directly ([iac/frontend.tf](https://github.com/TylerK4Brown/fun-with-aws/blob/main/iac/frontend.tf)). CloudFront also deals with caching the static assets and routing EC2 API requests appropriately 
    - EC2 FastAPI is on HTTP, and browsers block HTTPS -> plain HTTP requests. CloudFront handles the HTTPS part and forwards requests to the EC2 instance over HTTP.
 <img width="1264" height="982" alt="image" src="https://github.com/user-attachments/assets/2f2b945a-f9ef-4026-88bb-c97ea338ea41" />
