@@ -7,3 +7,12 @@ output "api_url" {
 output "ec2_public_ip" {
   value = "http://${aws_instance.fastapi.public_ip}:8000"
 }
+
+#
+output "frontend_bucket" {
+  value = aws_s3_bucket.frontend.id
+}
+
+output "sanctuary_url" {
+  value = "https://${aws_cloudfront_distribution.sanctuary.domain_name}"
+}

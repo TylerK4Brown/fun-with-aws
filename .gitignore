@@ -7,5 +7,6 @@
 lambda.zip
 
 *.env
+*.env.production
 __pycache__/
 
