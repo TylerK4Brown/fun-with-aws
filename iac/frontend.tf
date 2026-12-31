@@ -53,14 +53,14 @@ resource "aws_cloudfront_distribution" "sanctuary" {
     # Origin #1: Private S3 bucket for the frontend
     origin {
       domain_name = aws_s3_bucket.frontend.bucket_regional_domain_name
-      origin_id   = "s3-frontend-origin"
+      origin_id   = "s3-frontend"
       origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
     }
 
     # Origin #2: EC2 FastAPI instance
     origin {
-      domain_name = "aws_instance.fastapi.public_dns"
-      origin_id   = "ec2-api-origin"
+      domain_name = aws_instance.fastapi.public_dns
+      origin_id   = "ec2-fastapi"
 
       custom_origin_config {
         http_port              = 8000
@@ -125,6 +125,12 @@ resource "aws_s3_bucket_policy" "frontend" {
         }
         Action = "s3:GetObject"
         Resource = "${aws_s3_bucket.frontend.arn}/*"
+        # Source ARN from the API request must match the CloudFront distribution
+        Condition = {
+          StringEquals = {
+            "AWS:SourceArn" = aws_cloudfront_distribution.sanctuary.arn
+          }
+        }
       }
     ]
   })
