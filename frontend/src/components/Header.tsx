@@ -14,6 +14,9 @@ function Header() {
         <p className="mx-auto mt-4 max-w-xl text-lg">
           Check out some of these fun little APIs I've created on Lambda and EC2!
         </p>
+        <p className="mx-auto mt-4 max-w-xl text-sm">
+          Each dropdown allows you to interact with a different API and see its response in real-time via a toast notification.
+        </p>
       </div>
     </header>
   )
