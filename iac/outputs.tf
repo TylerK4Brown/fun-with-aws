@@ -4,8 +4,12 @@ output "api_url" {
 }
 
 # EC2 instance public IP output
-output "ec2_public_ip" {
-  value = "http://${aws_instance.fastapi.public_ip}:8000"
+output "ec2_private_ip" {
+  value = "http://${aws_instance.fastapi.private_ip}:8000"
+}
+
+output "ec2_instance_id" {
+  value = aws_instance.fastapi.id
 }
 
 #

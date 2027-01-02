@@ -57,18 +57,20 @@ resource "aws_cloudfront_distribution" "sanctuary" {
       origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
     }
 
-    # Origin #2: EC2 FastAPI instance
-    origin {
-      domain_name = aws_instance.fastapi.public_dns
-      origin_id   = "ec2-fastapi"
+    # # Origin #2: EC2 FastAPI instance
+    # # TEMPORARILY COMMENTED OUT SINCE EC2 INSTANCE IS IN PRIVATE SUBNET
+    # # Will eventually be replaced with a Load Balancer in front of the EC2 instance
+    # origin {
+    #   domain_name = aws_instance.fastapi.public_dns
+    #   origin_id   = "ec2-fastapi"
 
-      custom_origin_config {
-        http_port              = 8000
-        https_port             = 443
-        origin_protocol_policy = "http-only"
-        origin_ssl_protocols = ["TLSv1.2"]
-      }
-    }
+    #   custom_origin_config {
+    #     http_port              = 8000
+    #     https_port             = 443
+    #     origin_protocol_policy = "http-only"
+    #     origin_ssl_protocols = ["TLSv1.2"]
+    #   }
+    # }
 
     # Default behavior to serve static React files from S3
     default_cache_behavior {
@@ -79,26 +81,28 @@ resource "aws_cloudfront_distribution" "sanctuary" {
       cache_policy_id = data.aws_cloudfront_cache_policy.caching_optimized.id
     }
 
-    # Proxy /health and /agent API requests to the EC2 FastAPI instance
-    ordered_cache_behavior {
-      path_pattern = "/health"
-      target_origin_id = "ec2-fastapi"
-      viewer_protocol_policy = "redirect-to-https"
-      allowed_methods = ["GET", "HEAD", "OPTIONS"]
-      cached_methods  = ["GET", "HEAD"]
-      cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id
-      origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
-    }
+    # # Proxy /health and /agent API requests to the EC2 FastAPI instance
+    # # TEMPORARILY COMMENTED OUT SINCE EC2 INSTANCE IS IN PRIVATE SUBNET
+    # # Will eventually be an origin pointed at a Load Balancer in front of the EC2 instance
+    # ordered_cache_behavior {
+    #   path_pattern = "/health"
+    #   target_origin_id = "ec2-fastapi"
+    #   viewer_protocol_policy = "redirect-to-https"
+    #   allowed_methods = ["GET", "HEAD", "OPTIONS"]
+    #   cached_methods  = ["GET", "HEAD"]
+    #   cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id
+    #   origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
+    # }
 
-    ordered_cache_behavior {
-      path_pattern = "/agent"
-      target_origin_id = "ec2-fastapi"
-      viewer_protocol_policy = "redirect-to-https"
-      allowed_methods = ["GET", "HEAD", "OPTIONS", "POST", "PUT", "DELETE", "PATCH"]
-      cached_methods  = ["GET", "HEAD"]
-      cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id
-      origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
-    }
+    # ordered_cache_behavior {
+    #   path_pattern = "/agent"
+    #   target_origin_id = "ec2-fastapi"
+    #   viewer_protocol_policy = "redirect-to-https"
+    #   allowed_methods = ["GET", "HEAD", "OPTIONS", "POST", "PUT", "DELETE", "PATCH"]
+    #   cached_methods  = ["GET", "HEAD"]
+    #   cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id
+    #   origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
+    # }
 
     restrictions {
       geo_restriction {
