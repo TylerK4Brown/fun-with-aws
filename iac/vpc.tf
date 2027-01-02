@@ -161,8 +161,8 @@ resource "aws_network_acl" "private" {
     rule_no = 200
     action     = "allow"
     cidr_block = "0.0.0.0/0"
-    from_port = 1024
-    to_port   = 65535
+    from_port = 0
+    to_port   = 0
   }
 
   egress {
@@ -194,14 +194,13 @@ resource "aws_security_group" "vpce_sg" {
     description = "Allow HTTPS from FastAPI EC2 Security Group to Bedrock PrivateLink"
     vpc_id      = aws_vpc.main.id
 
-    # ingress {
-    #     description = "Allow HTTPS from FastAPI EC2 Security Group"
-    #     from_port   = 443
-    #     to_port     = 443
-    #     protocol    = "tcp"
-    #     security_groups = [aws_security_group.fastapi_sg.id]
-    # }
-    ingress = [] # intentionally adding this to watch Bedrock timeout!
+    ingress {
+        description = "Allow HTTPS from FastAPI EC2 Security Group"
+        from_port   = 443
+        to_port     = 443
+        protocol    = "tcp"
+        security_groups = [aws_security_group.fastapi_sg.id]
+    }
 
     tags = {
         Name = "fun-with-aws-vpce-sg"
