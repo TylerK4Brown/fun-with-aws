@@ -201,6 +201,7 @@ resource "aws_security_group" "vpce_sg" {
     #     protocol    = "tcp"
     #     security_groups = [aws_security_group.fastapi_sg.id]
     # }
+    ingress = [] # intentionally adding this to watch Bedrock timeout!
 
     tags = {
         Name = "fun-with-aws-vpce-sg"
