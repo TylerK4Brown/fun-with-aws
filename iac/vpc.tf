@@ -194,13 +194,13 @@ resource "aws_security_group" "vpce_sg" {
     description = "Allow HTTPS from FastAPI EC2 Security Group to Bedrock PrivateLink"
     vpc_id      = aws_vpc.main.id
 
-    ingress {
-        description = "Allow HTTPS from FastAPI EC2 Security Group"
-        from_port   = 443
-        to_port     = 443
-        protocol    = "tcp"
-        security_groups = [aws_security_group.fastapi_sg.id]
-    }
+    # ingress {
+    #     description = "Allow HTTPS from FastAPI EC2 Security Group"
+    #     from_port   = 443
+    #     to_port     = 443
+    #     protocol    = "tcp"
+    #     security_groups = [aws_security_group.fastapi_sg.id]
+    # }
 
     tags = {
         Name = "fun-with-aws-vpce-sg"
