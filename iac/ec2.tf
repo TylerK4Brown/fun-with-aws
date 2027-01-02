@@ -5,6 +5,8 @@ resource "aws_instance" "fastapi" {
   instance_type = "t3.micro"
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
   vpc_security_group_ids = [aws_security_group.fastapi_sg.id]
+  # Update - add the subnet for the EC2 instance to be placed in the private subnet
+  subnet_id = aws_subnet.private_a.id
 
 # Primary EBS (Elastic Block Store) volume for the EC2 instance
 # user_data_replace_on_change ensures that the EC2 instance will be replaced if the user_data ever changes (this defaults to false - user_data is run once on instance creation)
@@ -23,6 +25,7 @@ resource "aws_instance" "fastapi" {
 resource "aws_security_group" "fastapi_sg" {
   name        = "fastapi_sg"
   description = "Allows traffic into the FastAPI EC2 instance on port 8000, allows all outbound traffic"
+  vpc_id      = aws_vpc.main.id
 
 # ingress = incoming traffic rules
 # egress = outgoing traffic rules
@@ -30,7 +33,8 @@ resource "aws_security_group" "fastapi_sg" {
     from_port   = 8000
     to_port     = 8000
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    # Allow inbound traffic from only within the VPC 
+    cidr_blocks = [aws_vpc.main.cidr_block]
   }
 
 # From and to port being 0 means all ports are allowed for outgoing traffic
