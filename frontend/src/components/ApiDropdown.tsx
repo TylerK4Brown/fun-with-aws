@@ -21,7 +21,7 @@ function ApiDropdown({
     <details className="collapse collapse-arrow bg-base-100 shadow-lg">
       <summary className="collapse-title">
         <h2 className="text-lg font-semibold">{title}</h2>
-        <p className="text-sm">{description}</p>
+        <p className="text-sm whitespace-pre-line">{description}</p>
       </summary>
 
       <ul className="collapse-content">

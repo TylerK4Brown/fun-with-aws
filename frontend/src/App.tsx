@@ -64,7 +64,7 @@ function App() {
           />
           <ApiDropdown
             title="EC2"
-            description="A FastAPI server running on an EC2 instance."
+            description={`A FastAPI server running on an EC2 instance. \n \n Send buttons are disabled for the time being; EC2 is currently private and has no way to be accessed (until we set up a Load Balancer in front of it)`}
             endpoints={ec2Endpoints}
             pendingEndpoint={pendingEndpoint}
             onSend={handleSend}

@@ -19,7 +19,7 @@ function SendButton({
       type={type}
       className="btn btn-primary btn-sm w-14"
       aria-label={`Send ${endpoint.method} ${endpoint.path}`}
-      disabled={pendingEndpoint !== null}
+      disabled={pendingEndpoint !== null || endpoint.path.includes('health') || endpoint.path.includes('agent')}
       onClick={onClick}
     >
       {pendingEndpoint === endpoint ? (
