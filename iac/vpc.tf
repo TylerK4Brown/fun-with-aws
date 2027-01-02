@@ -188,7 +188,7 @@ resource "aws_network_acl" "private" {
   }
 }
 
-# Bedrock Interface VPC Endpoint (via PrivateLink)
+# Bedrock Interface VPC Endpoint security group (via PrivateLink)
 resource "aws_security_group" "vpce_sg" {
     name        = "fun-with-aws-vpce-sg"
     description = "Allow HTTPS from FastAPI EC2 Security Group to Bedrock PrivateLink"
@@ -207,7 +207,7 @@ resource "aws_security_group" "vpce_sg" {
     }
 }
 
-# Drops a private interface VPC endpoint for Bedrock via PrivateLink
+# Drops a private interface VPC endpoint for Bedrock via PrivateLink inside of each private subnet
 # When EC2 calls Bedrock via PrivateLink, traffic will go through this VPC endpoint
 resource "aws_vpc_endpoint" "bedrock" {
   vpc_id            = aws_vpc.main.id
